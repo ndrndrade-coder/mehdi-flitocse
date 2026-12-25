@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لوحة المختبر</title>
+<style>
+body{background:#101827;color:white;font-family:Arial;padding:25px}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin:12px 0}
+</style>
+</head>
+<body>
+<h1>لوحة تحكم المختبر 🔐</h1>
+<div id="data">جاري تحميل البيانات...</div>
+<script>
+async function update(){
+ const box=document.getElementById("data");
+ try{
+  const r=await fetch("/api/sessions");
+  const items=await r.json();
+  box.innerHTML=items.length
+   ? items.map(x=>`<div class="card">
+       <h3>${escapeHTML(x.email)}</h3>
+       <p>وقت الإرسال: ${escapeHTML(x.receivedAt)}</p>
+       </div>`).join("")
+   : "لا توجد تجارب مسجلة بعد";
+ }catch(e){box.textContent="تعذر الاتصال بالخادم";}
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+update();
+setInterval(update,2000);
+</script>
+</body>
+</html>
