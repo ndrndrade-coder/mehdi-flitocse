@@ -66,6 +66,6 @@ const server = http.createServer((req, res) => {
   res.end("Not found");
 });
 
-server.listen(3000, "127.0.0.1", () => {
+server.listen(process.env.PORT || 3000, "0.0.0.0", () => {
   console.log("Lab running on port 3000");
 });
